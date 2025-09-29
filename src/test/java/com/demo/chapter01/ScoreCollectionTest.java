@@ -24,4 +24,15 @@ class ScoreCollectionTest {
         // then
         assertEquals(6, actualResult);
     }
+
+    @Test
+    void answersArithmeticMeanOfZeroNumbers() {
+        // given
+        ScoreCollection scoreCollection = new ScoreCollection();
+
+        // when
+        int actualResult = scoreCollection.arithmeticMean();
+
+        assertEquals(0, actualResult);
+    }
 }

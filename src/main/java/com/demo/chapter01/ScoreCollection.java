@@ -10,6 +10,9 @@ public class ScoreCollection {
     }
 
     public int arithmeticMean() {
+        if(scores.isEmpty()) {
+            return 0;
+        }
         int total = scores.stream().mapToInt(Scoreable::getScore).sum();
         return total / scores.size();
     }
