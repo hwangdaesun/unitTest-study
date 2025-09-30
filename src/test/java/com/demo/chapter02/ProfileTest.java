@@ -21,7 +21,7 @@ class ProfileTest {
     // 데이터의 변형
 
     @Test
-    void matchesAnswerFalseWhenCriteriaIsNull() {
+    void matchesAnswerFalseWhenWeightIsMustMatch() {
         profile.add(new Answer(question, 0));
         criteria.add(new Criterion(new Answer(question, 1), Weight.MustMatch));
 
