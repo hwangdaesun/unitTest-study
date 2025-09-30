@@ -25,4 +25,21 @@ class ProfileTest {
 
         assertFalse(matches);
     }
+
+    @Test
+    void matchAnswersTrueWhenWeightIsDontCare(){
+        Profile profile = new Profile("Test Profile Name");
+        Question question = new BooleanQuestion(1, "Question Text");
+        Answer answer = new Answer(question, 0);
+        profile.add(answer);
+
+        Criteria critera = new Criteria();
+        Answer criteriaAnswer = new Answer(question, 0);
+        Criterion criterion = new Criterion(criteriaAnswer, Weight.DontCare);
+        critera.add(criterion);
+
+        boolean matches = profile.matches(critera);
+
+        assertTrue(matches);
+    }
 }
