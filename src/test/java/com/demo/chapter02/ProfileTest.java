@@ -22,12 +22,8 @@ class ProfileTest {
 
     @Test
     void matchesAnswerFalseWhenCriteriaIsNull() {
-        Answer answer = new Answer(question, 0);
-        profile.add(answer);
-
-        Answer criteriaAnswer = new Answer(question, 1);
-        Criterion criterion = new Criterion(criteriaAnswer, Weight.MustMatch);
-        criteria.add(criterion);
+        profile.add(new Answer(question, 0));
+        criteria.add(new Criterion(new Answer(question, 1), Weight.MustMatch));
 
         boolean matches = profile.matches(criteria);
 
@@ -36,12 +32,8 @@ class ProfileTest {
 
     @Test
     void matchAnswersTrueWhenWeightIsDontCare() {
-        Answer answer = new Answer(question, 0);
-        profile.add(answer);
-
-        Answer criteriaAnswer = new Answer(question, 0);
-        Criterion criterion = new Criterion(criteriaAnswer, Weight.DontCare);
-        criteria.add(criterion);
+        profile.add(new Answer(question, 0));
+        criteria.add(new Criterion(new Answer(question, 0), Weight.DontCare));
 
         boolean matches = profile.matches(criteria);
 
