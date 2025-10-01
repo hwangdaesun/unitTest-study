@@ -39,4 +39,16 @@ class ProfileTest {
 
         assertTrue(matches);
     }
+
+    @Test
+    void matchAnswersTrueWhenAnswerIsMatch(){
+        profile.add(new Answer(question, 0));
+        criteria.add(new Criterion(new Answer(question, 0), Weight.Important));
+
+        boolean matches = profile.matches(criteria);
+
+        assertTrue(matches);
+    }
+
+
 }
