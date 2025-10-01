@@ -50,5 +50,15 @@ class ProfileTest {
         assertTrue(matches);
     }
 
+    @Test
+    void matchAnswersFalseWhenAnswerIsNotMatch(){
+        profile.add(new Answer(question, 0));
+        criteria.add(new Criterion(new Answer(question, 1), Weight.Important));
+
+        boolean matches = profile.matches(criteria);
+
+        assertFalse(matches);
+    }
+
 
 }
