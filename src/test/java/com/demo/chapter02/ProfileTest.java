@@ -17,8 +17,8 @@ class ProfileTest {
         question = new BooleanQuestion(1, "Question Text");
         criteria = new Criteria();
     }
-    // 반복문, 조건문 확인
-    // 데이터의 변형
+
+    // 테스트 작성 시 반복문, 조건문, 데이터의 변형 확인
 
     @Test
     void matchesAnswerFalseWhenWeightIsMustMatch() {
@@ -59,6 +59,8 @@ class ProfileTest {
 
         assertFalse(matches);
     }
+
+    // assertFalse나 assertTrue의 경우 True or False로 단언할 수 있을 때 사용.
 
 
 }
